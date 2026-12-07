@@ -1,0 +1,15 @@
+{
+  "subject": "Islamic Education",
+  "origin": "Anchored in Quranic exegesis, prophetic biography (Seerah), and classical jurisprudence (Fiqh) emphasizing justice, mercy, and scholarship.",
+  "focus": "Scriptural understanding, moral character (Akhlaq), historical heritage, and practical worship.",
+  "animation_type": "arabesque_star",
+  "accent": "#10b981",
+  "subcourses": [
+    "Islamic Education- Arabs",
+    "Islamic Education- Non-Arabs",
+    "Quranic Studies",
+    "Hadith & Seerah",
+    "Fiqh & Practical",
+    "Short Exams"
+  ]
+}

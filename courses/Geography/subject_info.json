@@ -1,0 +1,14 @@
+{
+  "subject": "Geography",
+  "origin": "Rooted in Eratosthenes' calculation of Earth's circumference and Al-Idrisi's world maps, bridging physical landscapes and human societies.",
+  "focus": "Plate tectonics, climate systems, demographic patterns, and spatial resource distribution.",
+  "animation_type": "globe_meridians",
+  "accent": "#2dd4bf",
+  "subcourses": [
+    "Physical Geography",
+    "Human Geography",
+    "Environmental Science",
+    "Geology",
+    "Cartography & GIS"
+  ]
+}

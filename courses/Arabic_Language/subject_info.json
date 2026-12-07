@@ -1,0 +1,18 @@
+{
+  "subject": "Arabic Language",
+  "origin": "Emerging from ancient Semitic roots and pre-Islamic Mu'allaqat poetry, Arabic was codified in Basra and Kufa into a mathematical system of root-pattern morphology and syntax.",
+  "focus": "Classical eloquence, syntactic accuracy, reading comprehension, and articulate expression.",
+  "animation_type": "calligraphy_waves",
+  "accent": "#34d399",
+  "subcourses": [
+    "Arabic Language- Arabs",
+    "Arabic Language- Non-Arabs",
+    "Grammar (Nahw)",
+    "Morphology (Sarf)",
+    "Rhetoric (Balagha)",
+    "Listening",
+    "Reading",
+    "Writing",
+    "Speaking"
+  ]
+}

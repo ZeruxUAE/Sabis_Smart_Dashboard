@@ -1,0 +1,17 @@
+{
+  "subject": "Physics",
+  "origin": "Born from natural philosophy via Galileo, Newton, Maxwell, and Einstein, physics decodes the fundamental forces governing matter, energy, space, and time.",
+  "focus": "Kinematics, force vectors, energy conservation, wave dynamics, and experimental modeling.",
+  "animation_type": "pendulum_waves",
+  "accent": "#60a5fa",
+  "subcourses": [
+    "Physics L",
+    "Physics",
+    "Mechanics",
+    "Electromagnetism",
+    "Thermodynamics",
+    "Waves & Optics",
+    "Modern Physics",
+    "Essential Physics Concepts"
+  ]
+}

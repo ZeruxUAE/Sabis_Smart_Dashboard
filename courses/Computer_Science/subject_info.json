@@ -1,0 +1,17 @@
+{
+  "subject": "Computer Science",
+  "origin": "Built on Boolean algebra, Ada Lovelace's analytical algorithms, and Alan Turing's universal computing machine, powering the digital age.",
+  "focus": "Algorithmic thinking, software architecture, hardware automation, and computational logic.",
+  "animation_type": "matrix_nodes",
+  "accent": "#22d3ee",
+  "subcourses": [
+    "Computer Science",
+    "Programming",
+    "Robotics",
+    "Drone",
+    "Artificial Intelligence",
+    "Data Structures",
+    "Web Development",
+    "ICT"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "subject": "History",
+  "origin": "Pioneered by Herodotus, Thucydides, and Ibn Khaldun's Muqaddimah to examine civilizational cycles, primary sources, and human agency.",
+  "focus": "Chronological synthesis, primary source analysis, and cause-and-effect historical reasoning.",
+  "animation_type": "chronos_rings",
+  "accent": "#fb923c",
+  "subcourses": [
+    "World History",
+    "Ancient Civilizations",
+    "Modern History",
+    "Regional History",
+    "Historiography"
+  ]
+}

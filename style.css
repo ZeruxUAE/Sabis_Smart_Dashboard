@@ -1,0 +1,444 @@
+/* Sabis Smart Dashboard v14.0 - Universal Subject & Lusion Edition */
+#sabis-smart-dashboard-root {
+  background: #030712;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 36px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+  width: 100%;
+  margin: 24px 0;
+  z-index: 99999;
+}
+
+@keyframes sabisCinematicReveal {
+  0% { opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.sabis-subject-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sabis-subject-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.25);
+}
+
+#sabis-pin-track {
+  height: 165vh;
+  position: relative;
+  margin-bottom: 32px;
+}
+
+#sabis-sticky-viewport {
+  position: sticky;
+  top: 20px;
+  height: 80vh;
+  min-height: 500px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 40%, #0f172a 0%, #030712 85%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95);
+}
+
+#sabis-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sabis-three-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.86;
+  mix-blend-mode: screen;
+}
+
+#sabis-stage-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  #sabis-stage-content { grid-template-columns: 1fr; }
+  #sabis-pin-track { height: auto; }
+  #sabis-sticky-viewport { position: relative; height: auto; top: 0; }
+}
+
+/* Cinematic integration layer: transforms are compositor-friendly and remain additive. */
+#sabis-smart-dashboard-root {
+  isolation: isolate;
+  perspective: 1400px;
+  overflow: clip;
+}
+
+#sabis-pin-track,
+#sabis-sticky-viewport,
+#sabis-stage-content {
+  transform-style: preserve-3d;
+}
+
+#sabis-sticky-viewport {
+  contain: layout paint;
+}
+
+#sabis-stage-content > * {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.sabis-subject-card {
+  transform: translate3d(0, var(--sabis-depth, 0px), 0) rotateY(var(--sabis-tilt, 0deg));
+  will-change: transform;
+}
+
+.sabis-subject-card:hover {
+  transform: translate3d(0, calc(var(--sabis-depth, 0px) - 6px), 0) rotateY(var(--sabis-tilt, 0deg)) scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sabis-webgl-canvas,
+  .sabis-three-layer { opacity: 0.25; }
+  .sabis-subject-card,
+  .sabis-subject-card:hover { transform: none; transition: none; }
+}
+
+/* Long-form exhibition chapters inspired by Lusion's narrative scroll pacing. */
+#sabis-pin-track {
+  height: 320vh;
+}
+
+.sabis-chapter-rail {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  z-index: 4;
+  width: min(230px, 24vw);
+  display: grid;
+  gap: 18px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.sabis-chapter-progress {
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transform-origin: top;
+}
+
+.sabis-chapter-progress span {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(#38bdf8, #c084fc, #34d399);
+  transform: scaleY(0.001);
+  transform-origin: top;
+  transition: transform 120ms linear;
+}
+
+.sabis-chapter {
+  appearance: none;
+  border: 0;
+  padding: 0 0 0 4px;
+  background: transparent;
+  color: rgba(156, 163, 175, 0.62);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  transition: color 300ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.sabis-chapter span {
+  font: 700 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.16em;
+  color: rgba(56, 189, 248, 0.72);
+}
+
+.sabis-chapter strong {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: inherit;
+}
+
+.sabis-chapter em {
+  font-size: 11px;
+  font-style: normal;
+  color: rgba(156, 163, 175, 0.8);
+}
+
+.sabis-chapter.is-active {
+  color: #ffffff;
+}
+
+.sabis-chapter.is-active strong {
+  color: #38bdf8;
+}
+
+@media (max-width: 860px) {
+  #sabis-pin-track { height: 240vh; }
+  .sabis-chapter-rail {
+    right: 18px;
+    top: auto;
+    bottom: 22px;
+    width: auto;
+    display: flex;
+    gap: 8px;
+    transform: none;
+  }
+  .sabis-chapter-progress { display: none; }
+  .sabis-chapter { width: 9px; height: 9px; padding: 0; border-radius: 50%; background: rgba(255,255,255,0.24); }
+  .sabis-chapter span, .sabis-chapter strong, .sabis-chapter em { display: none; }
+  .sabis-chapter.is-active { width: 28px; border-radius: 999px; background: #38bdf8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sabis-chapter { transition: none; }
+}
+
+/* Full-viewport immersive dashboard mode. The host SABIS page remains in normal
+   document flow, while this injected dashboard owns the full browser width and
+   the opening viewport instead of appearing as a small card at the top. */
+#sabis-smart-dashboard-root {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0 calc(50% - 50vw) 0;
+  padding: clamp(20px, 4vw, 64px);
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: none;
+}
+
+#sabis-smart-dashboard-root > div:first-child {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+#sabis-smart-dashboard-root > div:first-child > header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+#sabis-pin-track {
+  min-height: 100vh;
+  height: 340vh;
+  margin-left: calc(clamp(20px, 4vw, 64px) * -1);
+  margin-right: calc(clamp(20px, 4vw, 64px) * -1);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#sabis-sticky-viewport {
+  top: 0;
+  height: 100vh;
+  min-height: 620px;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+#sabis-stage-content {
+  width: min(100%, 1480px);
+  min-height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 84px);
+}
+
+@media (max-width: 860px) {
+  #sabis-pin-track {
+    height: 260vh;
+    margin-left: calc(clamp(20px, 4vw, 64px) * -1);
+    margin-right: calc(clamp(20px, 4vw, 64px) * -1);
+    margin-top: 0;
+  }
+
+  #sabis-sticky-viewport {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  #sabis-stage-content {
+    min-height: 100svh;
+    padding: 24px;
+  }
+}
+
+.sabis-subject-card.is-focus {
+  border-color: rgba(56, 189, 248, 0.9) !important;
+  box-shadow: 0 28px 70px -22px rgba(56, 189, 248, 0.52), inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+/* Non-overlapping stage composition: hero/editorial above, controls below. */
+#sabis-stage-content {
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "hero editorial"
+    "hint rail";
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  align-content: center;
+}
+
+#sabis-hero-frame,
+#sabis-editorial-copy {
+  min-width: 0;
+}
+
+#sabis-hero-frame { grid-area: hero; }
+#sabis-editorial-copy { grid-area: editorial; max-width: 560px; }
+
+.sabis-sandbox-hint {
+  grid-area: hint;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(156, 163, 175, 0.82);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sabis-sandbox-hint strong {
+  color: #38bdf8;
+  font-size: 10px;
+}
+
+.sabis-sandbox-hint em {
+  font-style: normal;
+  color: rgba(156, 163, 175, 0.65);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sabis-sandbox-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.9);
+}
+
+.sabis-chapter-rail {
+  position: relative;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  grid-area: rail;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 22px);
+  transform: none;
+  pointer-events: auto;
+}
+
+.sabis-chapter-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: -9px;
+  width: auto;
+  height: 1px;
+}
+
+.sabis-chapter-progress span {
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0.001);
+  transform-origin: left;
+}
+
+.sabis-chapter {
+  min-width: 0;
+  flex: 0 1 auto;
+  transform: none;
+}
+
+.sabis-chapter strong,
+.sabis-chapter em {
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  #sabis-stage-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "hero"
+      "editorial"
+      "hint"
+      "rail";
+    gap: 18px;
+    align-content: center;
+  }
+  .sabis-sandbox-hint {
+    grid-area: hint;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .sabis-chapter-rail {
+    grid-area: rail;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 10px;
+  }
+  .sabis-chapter-progress { display: none; }
+  .sabis-chapter { flex: 0 0 9px; }
+  .sabis-chapter.is-active { flex-basis: 28px; }
+}
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #030712 !important;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}

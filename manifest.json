@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Sabis Smart Dashboard - Universal Courses & Deep-Dive Edition",
+  "version": "16.2",
+  "description": "Universal academic dashboard with live 70/30 AMS calculations, course taxonomy, subject animations, smooth scroll state, procedural distortion, and scroll-scrubbed 3D parallax with bundled Three.js, Lenis, and GSAP.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://digitalplatform.sabis.net/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "courses/*"
+      ],
+      "matches": [
+        "https://digitalplatform.sabis.net/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://digitalplatform.sabis.net/*"
+      ],
+      "js": [
+        "lib/vendor/three.global.min.js",
+        "lib/vendor/lenis.min.js",
+        "lib/vendor/gsap.min.js",
+        "lib/utils.js",
+        "lib/courseRegistry.js",
+        "lib/subjectAnimations.js",
+        "lib/threeStage.js",
+        "lib/cinematicEngine.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

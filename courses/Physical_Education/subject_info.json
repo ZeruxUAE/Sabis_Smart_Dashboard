@@ -1,0 +1,13 @@
+{
+  "subject": "Physical Education",
+  "origin": "Inspired by ancient Greek athletics and modern sports science, uniting physical conditioning, teamwork, and lifelong wellness.",
+  "focus": "Motor coordination, cardiovascular endurance, sportsmanship, and physiological health.",
+  "animation_type": "kinetic_pulse",
+  "accent": "#facc15",
+  "subcourses": [
+    "Physical Education",
+    "Health & Nutrition",
+    "Team Sports",
+    "Athletics & Fitness"
+  ]
+}

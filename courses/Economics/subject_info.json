@@ -1,0 +1,16 @@
+{
+  "subject": "Economics",
+  "origin": "Formalized by Ibn Khaldun's labor theory of value and Adam Smith's Wealth of Nations, analyzing scarcity, trade, and institutional incentives.",
+  "focus": "Market equilibrium, monetary policy, supply-demand elasticity, and macroeconomic growth.",
+  "animation_type": "market_pulse",
+  "accent": "#fbbf24",
+  "subcourses": [
+    "Economics L",
+    "Economics",
+    "Microeconomics",
+    "Macroeconomics",
+    "Business Studies",
+    "Accounting",
+    "Financial Literacy"
+  ]
+}

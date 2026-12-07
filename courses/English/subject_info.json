@@ -1,0 +1,20 @@
+{
+  "subject": "English",
+  "origin": "Rooted in Anglo-Saxon, Norman French, and Latin traditions, English studies evolved from classical rhetoric and philology into modern literary criticism and global communication.",
+  "focus": "Analytical reading, persuasive rhetoric, grammatical precision, and expressive composition.",
+  "animation_type": "floating_letters",
+  "accent": "#38bdf8",
+  "subcourses": [
+    "English",
+    "Composition",
+    "Grammar",
+    "Literature",
+    "Vocabulary",
+    "Reading",
+    "Writing",
+    "Listening",
+    "Speaking",
+    "Rhetoric",
+    "Creative Writing"
+  ]
+}

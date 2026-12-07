@@ -1,0 +1,15 @@
+{
+  "subject": "Social Studies",
+  "origin": "Integrates civic governance, sociology, and cultural heritage to prepare informed, active participants in modern society.",
+  "focus": "Constitutional principles, cultural heritage, civic duty, and social institutions.",
+  "animation_type": "constellation_network",
+  "accent": "#a78bfa",
+  "subcourses": [
+    "Social Studies and National Education",
+    "Civics",
+    "Sociology",
+    "Psychology",
+    "Political Science",
+    "Short Exams"
+  ]
+}

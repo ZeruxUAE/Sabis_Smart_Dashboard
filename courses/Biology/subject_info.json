@@ -1,0 +1,17 @@
+{
+  "subject": "Biology",
+  "origin": "From Aristotle's taxonomy and Hooke's discovery of cells to Darwinian evolution and Watson & Crick's DNA double helix, biology maps living systems.",
+  "focus": "Cellular respiration, molecular genetics, evolutionary mechanisms, and ecosystem dynamics.",
+  "animation_type": "dna_helix",
+  "accent": "#4ade80",
+  "subcourses": [
+    "Biology L",
+    "Biology",
+    "Cell Biology",
+    "Genetics",
+    "Ecology",
+    "Human Anatomy & Physiology",
+    "Microbiology",
+    "Botany"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "subject": "Chemistry",
+  "origin": "Transformed from medieval alchemy into quantitative science by Jabir ibn Hayyan, Antoine Lavoisier, and Dmitri Mendeleev's periodic law.",
+  "focus": "Atomic bonding, stoichiometry, chemical equilibrium, thermodynamics, and reaction kinetics.",
+  "animation_type": "molecular_lattice",
+  "accent": "#f472b6",
+  "subcourses": [
+    "Chemistry L",
+    "Chemistry",
+    "Organic Chemistry",
+    "Inorganic Chemistry",
+    "Physical Chemistry",
+    "Analytical Chemistry",
+    "Chemistry Lab"
+  ]
+}

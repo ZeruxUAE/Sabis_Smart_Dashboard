@@ -1,0 +1,16 @@
+{
+  "subject": "Foreign Languages",
+  "origin": "Connecting Indo-European and Sino-Tibetan linguistic families, modern world languages unlock cross-cultural diplomacy and literature.",
+  "focus": "Phonetics, conversational fluency, grammatical structures, and cultural immersion.",
+  "animation_type": "soundwave_bars",
+  "accent": "#e879f9",
+  "subcourses": [
+    "French",
+    "Spanish",
+    "German",
+    "Mandarin Chinese",
+    "Japanese",
+    "Italian",
+    "Latin"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "subject": "Fine Arts & Music",
+  "origin": "From Paleolithic cave murals and Pythagorean musical ratios to Renaissance perspective and contemporary digital media.",
+  "focus": "Visual composition, harmonic theory, creative expression, and aesthetic critique.",
+  "animation_type": "aurora_brush",
+  "accent": "#fb7185",
+  "subcourses": [
+    "Visual Arts",
+    "Music Theory & Performance",
+    "Theater & Drama",
+    "Graphic Design",
+    "Art History"
+  ]
+}

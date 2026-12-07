@@ -1,0 +1,19 @@
+{
+  "subject": "Mathematics",
+  "origin": "Spanning Babylonian astronomy, Euclidean axiomatic geometry, and Al-Khwarizmi's foundational algebra, mathematics is the universal language of structure and change.",
+  "focus": "Deductive proof, algebraic manipulation, spatial reasoning, and quantitative modeling.",
+  "animation_type": "geometric_orbit",
+  "accent": "#818cf8",
+  "subcourses": [
+    "Mathematics L1",
+    "Mathematics L2",
+    "Algebra",
+    "Geometry",
+    "Trigonometry",
+    "Pre-Calculus",
+    "Calculus",
+    "Statistics",
+    "Probability",
+    "Algebra Support"
+  ]
+}
